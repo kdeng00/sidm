@@ -1,19 +1,18 @@
 [package]
 name = "sidm"
-version = "0.10.1"
-rust-version = "1.95"
+version = "0.11.0"
 edition = "2024"
 license = "MIT"
 description = "CLI tool to download and upload music from soaricarus"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 [dependencies]
-http = { version = "1.4.2" }
-reqwest = { version = "0.13.4", features = ["json", "blocking", "multipart", "stream"] }
-openssl = { version = "0.10.81", features = ["vendored"] }
-serde = { version = "1.0.228", features = ["derive"] }
-serde_json = { version = "1.0.150" }
-tokio = { version = "1.52.4", features = ["full"] }
-tokio-util = { version = "0.7.18", features = ["codec"] }
-uuid = { version = "1.23.4", features = ["v4", "serde"] }
-simodels = { git = "ssh://git@git.kundeng.us/phoenix/simodels.git", tag = "v0.11.3-main-fe9d101bd0-111" }
+http = { version = "1.6.0" }
+reqwest = { version = "0.13.5", features = ["json", "blocking", "multipart", "stream"] }
+openssl = { version = "0.10.82", features = ["vendored"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.156" }
+tokio = { version = "1.54.2", features = ["full"] }
+tokio-util = { version = "0.7.20", features = ["codec"] }
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+simodels = { git = "ssh://git@git.kundeng.us/phoenix/simodels.git", tag = "v0.11.26" }

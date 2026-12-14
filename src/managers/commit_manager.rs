@@ -348,8 +348,12 @@ impl CommitManager {
                             println!("Directory: {:?}", s.directory);
                             println!("Filename: {:?}", s.filename);
                             println!("Path: {:?}", s.song_path());
-                            s.data = simodels::song::io::to_data(&s).unwrap();
-                            cover_art.data = simodels::coverart::io::to_data(&cover_art).unwrap();
+                            s.data = simodels::io::to_data(&simodels::io::File::Song(s.clone()))
+                                .unwrap();
+                            cover_art.data = simodels::io::to_data(&simodels::io::File::CoverArt(
+                                cover_art.clone(),
+                            ))
+                            .unwrap();
 
                             let members = UploadSongMembers {
                                 song: s,
@@ -425,7 +429,11 @@ impl CommitManager {
                 .await
             {
                 Ok(_) => match up
-                    .update_queued_song_status(token, &queued_song_id, "ready")
+                    .update_queued_song_status(
+                        token,
+                        &queued_song_id,
+                        simodels::constants::song_queue::READY,
+                    )
                     .await
                 {
                     Ok(_) => {
@@ -509,7 +517,8 @@ impl CommitManager {
         let host = self.ica_action.retrieve_flag_value(&String::from("-h"));
         up.set_api(&host);
 
-        cover_art.data = simodels::coverart::io::to_data(&cover_art).unwrap();
+        cover_art.data =
+            simodels::io::to_data(&simodels::io::File::CoverArt(cover_art.clone())).unwrap();
 
         match self.get_songs(&metadatapath, sourcepath) {
             Ok(sngs) => match simodels::album::collection::parse_album(&metadatapath) {
@@ -582,15 +591,12 @@ impl CommitManager {
                 }
 
                 let mut extension = String::new();
-                let mut index = 1;
 
-                for word in split {
+                for (index, word) in (1..).zip(split) {
                     if index == last_index {
                         extension = word.to_string();
                         break;
                     }
-
-                    index += 1;
                 }
 
                 if extension == simodels::constants::file_extensions::audio::WAVEXTENSION[1..]
@@ -628,7 +634,7 @@ impl CommitManager {
             if let En::MetadataFile = self.find_file_extension(&file_name) {
                 let directory_part = directory_path.clone();
                 let fname = utilities::string::o_to_string(&file_name);
-                return Ok(format!("{}/{}", directory_part, &fname.unwrap()));
+                return Ok(format!("{}/{}", directory_part, fname.unwrap()));
             }
         }
 

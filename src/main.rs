@@ -69,7 +69,7 @@ mod tests {
                     match managers::commit_manager::retrieve_song(
                         &album, track, disc, &directory, &filename,
                     ) {
-                        Ok(song) => match simodels::song::io::to_data(&song) {
+                        Ok(song) => match simodels::io::to_data(&simodels::io::File::Song(song)) {
                             Ok(_) => {
                                 print!("Success");
                             }
