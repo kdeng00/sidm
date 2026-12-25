@@ -1,6 +1,6 @@
 [package]
 name = "sidm"
-version = "0.11.0"
+version = "0.11.1"
 edition = "2024"
 license = "MIT"
 description = "CLI tool to download and upload music from soaricarus"
@@ -9,10 +9,10 @@ description = "CLI tool to download and upload music from soaricarus"
 [dependencies]
 http = { version = "1.6.0" }
 reqwest = { version = "0.13.5", features = ["json", "blocking", "multipart", "stream"] }
-openssl = { version = "0.10.82", features = ["vendored"] }
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = { version = "1.0.156" }
-tokio = { version = "1.54.2", features = ["full"] }
+openssl = { version = "0.10.83", features = ["vendored"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157" }
+tokio = { version = "1.55.0", features = ["full"] }
 tokio-util = { version = "0.7.20", features = ["codec"] }
-uuid = { version = "1.29.3", features = ["v4", "serde"] }
-simodels = { git = "ssh://git@git.kundeng.us/phoenix/simodels.git", tag = "v0.11.26" }
+uuid = { version = "1.30.0", features = ["v4", "serde"] }
+simodels = { git = "ssh://git@git.kundeng.us/phoenix/simodels.git", tag = "v0.11.28" }
